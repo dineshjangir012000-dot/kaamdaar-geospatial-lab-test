@@ -106,11 +106,13 @@ export const searchProvidersInRing = async ({
         h3Index: provider.h3Index,
         h3K: k,
 
+        exactDistanceKm,
         distanceKm: Number(exactDistanceKm.toFixed(2)),
       };
     })
     .filter(Boolean)
-    .sort((a, b) => a.distanceKm - b.distanceKm);
+    // Sort using actual unrounded distance
+    .sort((a, b) => a.exactDistanceKm - b.exactDistanceKm);
 
   // STEP 7: Return this round's results
   return {

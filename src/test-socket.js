@@ -13,7 +13,7 @@ if (!CUSTOMER_ID || !/^[a-fA-F0-9]{24}$/.test(CUSTOMER_ID)) {
 }
 
 // Connect to Socket.IO server
-const socket = io("http://192.168.1.13:5000");
+const socket = io("http://192.168.1.44:5000");
 
 socket.on("connect", () => {
   console.log("Customer connected:", socket.id);

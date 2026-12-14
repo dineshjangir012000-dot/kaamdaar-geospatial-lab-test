@@ -169,24 +169,25 @@ export const findNearbyProviders = async (req, res) => {
       }
 
       // STEP 10: Notify customer about found providers
-
-      // STEP 10: Notify customer about found providers
       io.to(customerRoom).emit("nearby_providers_found", {
-        message: "We found eligible providers near your location.",
+        searchId,
         currentH3K: k,
+        maxSearchK,
+
+        message: "Eligible providers found.",
 
         providers: result.providers.map((provider) => ({
           providerId: String(provider.providerId),
           name: provider.name,
+
+          distanceKm: provider.distanceKm,
 
           location: {
             latitude: provider.latitude,
             longitude: provider.longitude,
           },
 
-          distanceKm: provider.distanceKm,
           services: provider.services,
-
           status: "OFFER_SENT",
         })),
 
@@ -200,6 +201,7 @@ export const findNearbyProviders = async (req, res) => {
 
       // STEP 11: Wait for provider acceptance or timeout
       const acceptanceResult = await acceptancePromise;
+
 
       // STEP 12: Provider accepted
       if (acceptanceResult.accepted) {

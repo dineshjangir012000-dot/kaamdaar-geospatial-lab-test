@@ -32,7 +32,7 @@ const providerData = [
     latitude: 26.92,
     longitude: 75.795,
     is_online: true,
-    is_busy: true,
+    is_busy: false,
   },
   {
     name: "Mohit Verma",
@@ -158,7 +158,7 @@ const providerData = [
     latitude: 26.928,
     longitude: 75.805,
     is_online: true,
-    is_busy: true,
+    is_busy: false,
   },
   {
     name: "Ramesh Yadav",
